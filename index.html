@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Car Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="info">
+        <strong>🎮 Controls:</strong><br>
+        ⬆️ Arrow Up: Accelerate<br>
+        ⬇️ Arrow Down: Brake/Reverse<br>
+        ⬅️ Arrow Left: Turn Left<br>
+        ➡️ Arrow Right: Turn Right<br>
+        🚀 Space: Boost (when available)<br>
+        💡 L: Toggle Headlights<br>
+        🎥 C: Change Camera View
+    </div>
+    <div id="score">Score: 0</div>
+    <div id="timeOfDay">
+        <span id="timeIcon">☀️</span>
+        <span id="timeText">Day</span>
+    </div>
+    <div id="minimap">
+        <canvas id="minimapCanvas" width="180" height="180"></canvas>
+    </div>
+    <div id="hud">
+        <div id="stats">
+            <div class="stat">
+                <div class="stat-label">DISTANCE</div>
+                <div class="stat-value" id="distanceValue">0 m</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">TOP SPEED</div>
+                <div class="stat-value" id="topSpeedValue">0</div>
+            </div>
+            <div class="stat">
+                <div class="stat-label">DRIFT</div>
+                <div class="stat-value" id="driftValue">0</div>
+            </div>
+        </div>
+        <div id="speed">
+            Speed: 0 km/h
+            <div id="speedBar"><div id="speedBarFill"></div></div>
+        </div>
+    </div>
+    <div id="boostBar">
+        <div id="boostBarFill"></div>
+    </div>
+    <div id="notification"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js"></script>
+    <script type="module" src="main.js"></script>
+</body>
+</html>
