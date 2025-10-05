@@ -33,6 +33,8 @@ An immersive 3D car racing game built with **Three.js** featuring dynamic terrai
 
 ## 🎯 Controls
 
+### 🖥️ Desktop Controls
+
 | Key                | Action             |
 | ------------------ | ------------------ |
 | **⬆️ Arrow Up**    | Accelerate         |
@@ -42,6 +44,30 @@ An immersive 3D car racing game built with **Three.js** featuring dynamic terrai
 | **Space**          | Activate Boost     |
 | **L**              | Toggle Headlights  |
 | **C**              | Change Camera View |
+
+### 📱 Mobile Controls
+
+The game features responsive touch controls for mobile devices with an intuitive on-screen interface:
+
+- **D-Pad (Left Side)** - Movement controls
+
+  - ⬆️ Up Button: Accelerate
+  - ⬇️ Down Button: Brake/Reverse
+  - ⬅️ Left Button: Turn Left
+  - ➡️ Right Button: Turn Right
+
+- **Action Buttons (Right Side)**
+  - 🚀 Large Boost Button: Activate boost
+  - 🎥 Camera Button: Switch camera views
+  - 💡 Lights Button: Toggle headlights
+
+**Features:**
+
+- Responsive design that adapts to different screen sizes
+- Touch-optimized controls with visual feedback
+- Works on both portrait and landscape orientations
+- Optimized UI layout for mobile screens
+- Support for iOS and Android devices
 
 ## 🚀 Getting Started
 

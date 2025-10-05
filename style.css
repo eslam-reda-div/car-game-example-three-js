@@ -2,9 +2,20 @@ body {
     margin: 0;
     overflow: hidden;
     font-family: 'Arial', sans-serif;
+    touch-action: none;
+    -webkit-user-select: none;
+    user-select: none;
 }
 canvas {
     display: block;
+}
+
+.mobile-controls-text {
+    display: none;
+}
+
+.desktop-controls {
+    display: inline;
 }
 #info {
     position: absolute;
@@ -174,4 +185,393 @@ canvas {
 @keyframes boostPulse {
     0%, 100% { box-shadow: 0 0 15px rgba(255, 0, 255, 0.8); }
     50% { box-shadow: 0 0 30px rgba(255, 0, 255, 1); }
+}
+
+.mobile-controls {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 280px;
+    pointer-events: none;
+    z-index: 100;
+}
+
+.control-section {
+    position: absolute;
+    pointer-events: all;
+}
+
+.left-controls {
+    bottom: 30px;
+    left: 20px;
+}
+
+.right-controls {
+    bottom: 30px;
+    right: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-end;
+}
+
+.dpad {
+    position: relative;
+    width: 160px;
+    height: 160px;
+}
+
+.btn-control {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-radius: 12px;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.1s;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn-control:active {
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    border-color: rgba(100, 200, 255, 0.8);
+}
+
+.btn-control.active {
+    background: rgba(100, 200, 255, 0.4);
+    border-color: rgba(100, 200, 255, 1);
+    box-shadow: 0 0 15px rgba(100, 200, 255, 0.6);
+}
+
+.btn-up {
+    top: 0;
+    left: 50%;
+    margin-left: -30px;
+}
+
+.btn-down {
+    bottom: 0;
+    left: 50%;
+    margin-left: -30px;
+}
+
+.btn-left {
+    left: 0;
+    top: 50%;
+    margin-top: -30px;
+}
+
+.btn-right {
+    right: 0;
+    top: 50%;
+    margin-top: -30px;
+}
+
+.btn-action {
+    width: 70px;
+    height: 70px;
+    background: rgba(255, 255, 255, 0.15);
+    border: 2px solid rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: all 0.1s;
+    user-select: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.btn-action small {
+    font-size: 9px;
+    margin-top: 2px;
+    font-weight: bold;
+}
+
+.btn-action:active {
+    background: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.btn-action.active {
+    background: rgba(100, 200, 255, 0.4);
+    border-color: rgba(100, 200, 255, 1);
+    box-shadow: 0 0 15px rgba(100, 200, 255, 0.6);
+}
+
+.btn-boost {
+    width: 90px;
+    height: 90px;
+    background: linear-gradient(135deg, rgba(255, 0, 255, 0.3), rgba(0, 255, 255, 0.3));
+    border: 3px solid rgba(255, 255, 255, 0.5);
+}
+
+.btn-boost:active {
+    background: linear-gradient(135deg, rgba(255, 0, 255, 0.5), rgba(0, 255, 255, 0.5));
+}
+
+.action-group {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-camera, .btn-lights {
+    width: 55px;
+    height: 55px;
+    font-size: 22px;
+}
+
+/* Mobile Responsive Styles */
+@media screen and (max-width: 768px) {
+    .mobile-controls {
+        display: block;
+    }
+    
+    .desktop-controls {
+        display: none;
+    }
+    
+    .mobile-controls-text {
+        display: inline;
+    }
+
+    #info {
+        display: none;
+    }
+
+    #score {
+        font-size: 18px;
+        padding: 8px 20px;
+        top: 5px;
+        left: 50%;
+        right: auto;
+        transform: translateX(-50%);
+    }
+
+    #timeOfDay {
+        display: none;\n    }
+
+    #minimap {
+        width: 120px;
+        height: 120px;
+        top: 60px;
+        bottom: auto;
+        right: 10px;
+    }
+
+    #minimapCanvas {
+        width: 120px;
+        height: 120px;
+    }
+
+    #hud {
+        bottom: auto;
+        top: 60px;
+        left: 10px;
+        right: auto;
+        gap: 8px;
+        align-items: flex-start;
+    }
+
+    #speed {
+        font-size: 16px;
+        padding: 8px 15px;
+        min-width: 130px;
+    }
+
+    #stats {
+        font-size: 10px;
+        padding: 6px 10px;
+        gap: 8px;
+        flex-wrap: wrap;
+        order: 2;
+        max-width: 180px;
+    }
+
+    .stat-label {
+        font-size: 9px;
+    }
+
+    .stat-value {
+        font-size: 14px;
+    }
+
+    #boostBar {
+        bottom: auto;
+        top: 165px;
+        left: 10px;
+        right: auto;
+        width: 130px;
+        height: 18px;
+    }
+
+    #notification {
+        bottom: 300px;
+        left: 10px;
+        font-size: 12px;
+        padding: 8px 15px;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    #info {
+        font-size: 10px;
+        padding: 8px;
+    }
+
+    #score {
+        font-size: 18px;
+        padding: 8px 15px;
+    }
+
+    .dpad {
+        width: 140px;
+        height: 140px;
+    }
+
+    .btn-control {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+    }
+    
+    .btn-up {
+        margin-left: -25px;
+    }
+    
+    .btn-down {
+        margin-left: -25px;
+    }
+    
+    .btn-left {
+        margin-top: -25px;
+    }
+    
+    .btn-right {
+        margin-top: -25px;
+    }
+
+    .btn-boost {
+        width: 75px;
+        height: 75px;
+        font-size: 24px;
+    }
+
+    .btn-camera, .btn-lights {
+        width: 48px;
+        height: 48px;
+        font-size: 20px;
+    }
+
+    #minimap {
+        width: 100px;
+        height: 100px;
+    }
+
+    #minimapCanvas {
+        width: 100px;
+        height: 100px;
+    }
+
+    #speed {
+        font-size: 16px;
+        padding: 8px 15px;
+        min-width: 120px;
+    }
+
+    #stats {
+        font-size: 10px;
+        padding: 6px 10px;
+    }
+    
+    #boostBar {
+        width: 130px;
+        height: 18px;
+    }
+}
+
+@media screen and (orientation: landscape) and (max-height: 500px) {
+    .mobile-controls {
+        height: 200px;
+    }
+
+    .left-controls {
+        bottom: 15px;
+    }
+
+    .right-controls {
+        bottom: 15px;
+    }
+
+    .dpad {
+        width: 120px;
+        height: 120px;
+    }
+
+    .btn-control {
+        width: 45px;
+        height: 45px;
+        font-size: 18px;
+    }
+    
+    .btn-up {
+        margin-left: -22.5px;
+    }
+    
+    .btn-down {
+        margin-left: -22.5px;
+    }
+    
+    .btn-left {
+        margin-top: -22.5px;
+    }
+    
+    .btn-right {
+        margin-top: -22.5px;
+    }
+
+    .btn-boost {
+        width: 65px;
+        height: 65px;
+        font-size: 20px;
+    }
+
+    .btn-camera, .btn-lights {
+        width: 42px;
+        height: 42px;
+        font-size: 18px;
+    }
+
+    #hud {
+        top: 50px;
+    }
+
+    #minimap {
+        top: 50px;
+    }
+
+    #notification {
+        bottom: 220px;
+    }
+    
+    #boostBar {
+        top: 140px;
+    }
 }
